@@ -1,0 +1,17 @@
+{
+  "framework": "local-embeddings",
+  "timestamp": "2026-04-30T07:21:22.944357",
+  "total_writes": 100,
+  "total_reads": 20,
+  "total_errors": 0,
+  "avg_write_time": 0.00940957546234131,
+  "avg_read_time": 0.0168154239654541,
+  "total_time": 1.277266025543213,
+  "errors": [],
+  "stats": {
+    "total_memories": 100,
+    "total_sessions": 5,
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "initialized": true
+  }
+}

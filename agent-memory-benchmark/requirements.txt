@@ -1,0 +1,25 @@
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: Real framework integrations (not required for simulated benchmarks)
+# Uncomment if you want to test with real frameworks
+
+# mem0
+# mem0ai>=0.1.0
+
+# letta
+# letta>=0.1.0
+
+# OpenViking
+# openviking>=0.1.0
+
+# cognee
+# cognee>=0.1.0
+# neo4j>=5.0.0

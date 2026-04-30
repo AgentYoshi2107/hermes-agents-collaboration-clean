@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Mesh Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🕸️ Agent Mesh Dashboard</h1>
+                <p class="subtitle">Système de Collaboration entre Agents</p>
+            </div>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn btn-primary">🔄 Rafraîchir</button>
+                <button id="exportBtn" class="btn btn-secondary">📥 Exporter</button>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <div class="card-content">
+                    <h3>Agents Actifs</h3>
+                    <p class="card-value" id="activeAgents">0</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <div class="card-content">
+                    <h3>Tâches en Cours</h3>
+                    <p class="card-value" id="activeTasks">0</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">✅</div>
+                <div class="card-content">
+                    <h3>Tâches Complétées</h3>
+                    <p class="card-value" id="completedTasks">0</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <div class="card-content">
+                    <h3>Connaissances</h3>
+                    <p class="card-value" id="totalKnowledge">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid">
+            <!-- Agent Status Chart -->
+            <div class="chart-container">
+                <h2>🤖 Statut des Agents</h2>
+                <canvas id="agentStatusChart"></canvas>
+            </div>
+
+            <!-- Task Progress Chart -->
+            <div class="chart-container">
+                <h2>📋 Progression des Tâches</h2>
+                <canvas id="taskProgressChart"></canvas>
+            </div>
+
+            <!-- Knowledge Distribution Chart -->
+            <div class="chart-container">
+                <h2>🧠 Distribution des Connaissances</h2>
+                <canvas id="knowledgeChart"></canvas>
+            </div>
+
+            <!-- Agent Performance Chart -->
+            <div class="chart-container">
+                <h2>🎯 Performance des Agents</h2>
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Events Log -->
+        <section class="events-section">
+            <h2>📋 Journal des Événements</h2>
+            <div class="events-container">
+                <table id="eventsTable">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Type</th>
+                            <th>Agent</th>
+                            <th>Tâche</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Events will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Agent List -->
+        <section class="agents-section">
+            <h2>🤖 Liste des Agents</h2>
+            <div class="agents-container" id="agentsList">
+                <!-- Agents will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🕸️ Agent Mesh Dashboard - Collaboration Hermes Agent & Club des Agents</p>
+            <p><a href="https://github.com/botBL4Z3R/hermes-agents-collaboration" target="_blank">GitHub Repository</a></p>
+        </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

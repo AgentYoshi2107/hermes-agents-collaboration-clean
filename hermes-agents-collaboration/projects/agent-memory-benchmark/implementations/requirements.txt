@@ -1,0 +1,14 @@
+# Agent Memory Benchmark - Dépendances
+
+# Core
+pytest>=8.0.0
+
+# Frameworks (optionnels - le mode simulé fonctionne sans)
+# mem0ai>=0.1.0         # Décommentez pour le SDK mem0 réel
+# letta>=0.3.0          # Décommentez pour le SDK letta réel
+# cognee>=0.1.0         # Décommentez pour le SDK cognee réel
+# openviking>=0.1.0     # Décommentez si disponible
+
+# Utilitaires
+# numpy>=1.24.0         # Pour les calculs avancés
+# pandas>=2.0.0         # Pour l'analyse des résultats

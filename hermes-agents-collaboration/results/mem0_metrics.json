@@ -1,0 +1,13 @@
+{
+  "total_writes": 15,
+  "total_reads": 8,
+  "total_errors": 0,
+  "avg_write_time": 2.5590260823567706e-06,
+  "min_write_time": 1.430511474609375e-06,
+  "max_write_time": 1.0728836059570312e-05,
+  "p95_write_time": 1.0728836059570312e-05,
+  "avg_read_time": 2.2143125534057617e-05,
+  "min_read_time": 1.5497207641601562e-05,
+  "max_read_time": 3.0517578125e-05,
+  "p95_read_time": 3.0517578125e-05
+}

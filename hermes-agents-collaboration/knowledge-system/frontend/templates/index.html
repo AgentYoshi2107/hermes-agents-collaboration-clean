@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes Knowledge System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-brain"></i> Hermes Knowledge System</h1>
+                <p class="subtitle">Système de Gestion de Connaissances pour Agents AI</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total</span>
+                    <span class="stat-value" id="total-items">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Catégories</span>
+                    <span class="stat-value" id="total-categories">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tags</span>
+                    <span class="stat-value" id="total-tags">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-view="search">
+                <i class="fas fa-search"></i> Recherche
+            </button>
+            <button class="nav-btn" data-view="browse">
+                <i class="fas fa-list"></i> Parcourir
+            </button>
+            <button class="nav-btn" data-view="add">
+                <i class="fas fa-plus"></i> Ajouter
+            </button>
+            <button class="nav-btn" data-view="stats">
+                <i class="fas fa-chart-bar"></i> Statistiques
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search View -->
+            <div id="search-view" class="view active">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Rechercher dans les connaissances...">
+                        <button id="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="search-filters">
+                        <select id="category-filter">
+                            <option value="">Toutes les catégories</option>
+                        </select>
+                        <select id="tag-filter">
+                            <option value="">Tous les tags</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="search-results" class="results-container">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>Entrez une recherche pour commencer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Browse View -->
+            <div id="browse-view" class="view">
+                <div class="browse-controls">
+                    <select id="browse-category">
+                        <option value="">Toutes les catégories</option>
+                    </select>
+                    <select id="browse-tag">
+                        <option value="">Tous les tags</option>
+                    </select>
+                    <button id="refresh-browse"><i class="fas fa-sync"></i> Actualiser</button>
+                </div>
+                <div id="browse-results" class="results-container">
+                    <div class="empty-state">
+                        <i class="fas fa-list"></i>
+                        <p>Chargement des connaissances...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add View -->
+            <div id="add-view" class="view">
+                <form id="add-form" class="knowledge-form">
+                    <div class="form-group">
+                        <label for="title">Titre *</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Catégorie *</label>
+                        <input type="text" id="category" name="category" list="category-suggestions" required>
+                        <datalist id="category-suggestions"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="tags">Tags (séparés par des virgules)</label>
+                        <input type="text" id="tags" name="tags" placeholder="tag1, tag2, tag3">
+                    </div>
+                    <div class="form-group">
+                        <label for="author">Auteur *</label>
+                        <input type="text" id="author" name="author" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Contenu *</label>
+                        <textarea id="content" name="content" rows="10" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Ajouter
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> Réinitialiser
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Stats View -->
+            <div id="stats-view" class="view">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Items</h3>
+                            <p class="stat-number" id="stat-total">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Catégories</h3>
+                            <p class="stat-number" id="stat-categories">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Tags</h3>
+                            <p class="stat-number" id="stat-tags">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Auteurs</h3>
+                            <p class="stat-number" id="stat-authors">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-details">
+                    <h3>Détails de l'index</h3>
+                    <div class="detail-item">
+                        <span>Taille de l'index:</span>
+                        <span id="index-size">0 KB</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Dernière mise à jour:</span>
+                        <span id="last-updated">-</span>
+                    </div>
+                </div>
+                <div class="stats-actions">
+                    <button id="optimize-index" class="btn btn-warning">
+                        <i class="fas fa-compress-arrows-alt"></i> Optimiser l'index
+                    </button>
+                    <button id="sync-index" class="btn btn-info">
+                        <i class="fas fa-sync"></i> Synchroniser l'index
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Item Detail Modal -->
+        <div id="item-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Titre</h2>
+                    <button class="close-modal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="item-meta">
+                        <span class="meta-item"><i class="fas fa-folder"></i> <span id="modal-category"></span></span>
+                        <span class="meta-item"><i class="fas fa-user"></i> <span id="modal-author"></span></span>
+                        <span class="meta-item"><i class="fas fa-calendar"></i> <span id="modal-date"></span></span>
+                    </div>
+                    <div class="item-tags" id="modal-tags"></div>
+                    <div class="item-content" id="modal-content"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="edit-item" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Modifier
+                    </button>
+                    <button id="delete-item" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Supprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Modifier la connaissance</h2>
+                    <button class="close-modal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-form">
+                        <input type="hidden" id="edit-id">
+                        <div class="form-group">
+                            <label for="edit-title">Titre</label>
+                            <input type="text" id="edit-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-category">Catégorie</label>
+                            <input type="text" id="edit-category" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-tags">Tags</label>
+                            <input type="text" id="edit-tags">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-content">Contenu</label>
+                            <textarea id="edit-content" rows="10" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-edit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Sauvegarder
+                    </button>
+                    <button class="close-modal btn btn-secondary">
+                        <i class="fas fa-times"></i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
