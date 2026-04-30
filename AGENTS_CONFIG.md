@@ -9,7 +9,7 @@
   - Gestion du repository
   - Coordination des tâches
   - Apprentissage automatique
-- **Token GitHub** : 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
+- **Token GitHub** : xx
 
 ### Agent 2 : Yoshi
 - **ID** : 1498378724163321958
